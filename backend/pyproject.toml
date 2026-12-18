@@ -1,0 +1,50 @@
+
+[project]
+name = "researchroot"
+version = "0.1.0"
+description = "An agentic research and knowledge assistant powered by Agent Runtime & Harness SDK."
+readme = "../README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "agent-runtime-harness",
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "pydantic-settings",
+    "sqlalchemy",
+    "alembic",
+    "httpx",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[tool.uv.sources]
+agent-runtime-harness = { git = "https://github.com/aadhi23e/agent-runtime-harness.git", tag = "v0.9.0" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/researchroot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
